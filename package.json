@@ -1,0 +1,51 @@
+{
+  "name": "com.ashera.childapp",
+  "displayName": "HelloCordova",
+  "version": "1.0.0",
+  "description": "A sample Apache Cordova application that responds to the deviceready event.",
+  "main": "index.js",
+  "scripts": {
+    "clean": "npm install && node cleanup.js",
+    "swt": "cd platforms/swt/app && gradle run",
+    "prebrowser": "cd platforms/browser/app && gradle execute",
+    "browser": "cd platforms/browser/app/src/main/assets/www && npm install -g http-server && http-server",
+    "generate-platform-res": "cd platforms/android/app/src/main/gentool && npm install --legacy-peer-deps && npm run resize && npm run start",
+    "generate-platform-js": "cd platforms/android/app/src/main/tsc && npm install --legacy-peer-deps && npm run build",
+    "generate-platform-js-child": "cd platforms/android/app/src/main/tsc && npm install --legacy-peer-deps && npm run build-child",
+    "generate-platform-drawable": "cd platforms/android/app/src/main/gentool && npm run resize",
+    "fix-ios-symLinks": "cd platforms/android/app/src/main/gentool && npm run fixIosSymLinks",
+    "update-ios-plist": "cd platforms/android/app/src/main/gentool && npm run plist",
+    "backup-android": "cd platforms/android/app/src/main/gentool && npm run backup",
+    "restore-android": "cd platforms/android/app/src/main/gentool && npm run restore",
+    "start-dev": "cd platforms/android/app/src/main/gentool && npm install --legacy-peer-deps && npm run fixIosSymLinks && npm run restore && npm run resize && cd ../tsc && npm install --legacy-peer-deps && cd ../gentool && npm run start skip_watch && cd ../tsc && npm run build",
+    "postgenerate-platform-js-child": "node append-export.js && node zip-folder"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Apache Cordova Team",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "browser": "github:AsheraCordova/cordova-web",
+    "com.ashera.core": "github:AsheraCordova/Core",
+    "cordova-android": "^13.0.0",
+    "cordova-ios": "^7.1.1",
+    "swt": "github:AsheraCordova/cordova-swt"
+  },
+  "cordova": {
+    "platforms": [
+      "ios",
+      "swt",
+      "browser",
+      "android"
+    ],
+    "plugins": {
+      "com.ashera.core": {}
+    }
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "ev": "^0.0.7",
+    "minimatch": "^10.0.3"
+  }
+}
